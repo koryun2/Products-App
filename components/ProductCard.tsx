@@ -43,24 +43,17 @@ const CardContent = styled.div`
   min-height: 0;
 `;
 
+const CardImage = styled(SquareImageFrame)`
+  ${Card}:hover & img {
+    transform: scale(1.06);
+  }
+`;
+
 const CartButtonWrap = styled.div`
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
   z-index: 2;
-`;
-
-const InCartLabel = styled.span`
-  display: inline-flex;
-  align-self: flex-start;
-  padding: 0.25rem 0.5rem;
-  border-radius: 9999px;
-  background: ${theme.colors.text};
-  color: ${theme.colors.background};
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 `;
 
 const CardBody = styled.div`
@@ -122,20 +115,15 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <ProductLink href={`/products/${product.id}`}>
         <CardContent>
-          <SquareImageFrame>
+          <CardImage>
             <Image
               src={product.thumbnail}
               alt={product.title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
-          </SquareImageFrame>
+          </CardImage>
           <CardBody>
-            {inCart ? (
-              <InCartLabel>
-                In cart{quantity > 1 ? ` · ${quantity}` : ""}
-              </InCartLabel>
-            ) : null}
             <Title>{product.title}</Title>
             <Category>{product.category}</Category>
             <Meta>
