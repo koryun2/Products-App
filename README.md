@@ -1,8 +1,8 @@
-# Luma
+# Products App
 
 A Next.js products catalogue built with the App Router, styled-components, and the [DummyJSON Products API](https://dummyjson.com/docs/products).
 
-**Live site:** [Luma](https://products-app-virid.vercel.app/)
+**Live site:** [products-app-virid.vercel.app](https://products-app-virid.vercel.app/)
 
 ## Features
 
@@ -14,8 +14,8 @@ A Next.js products catalogue built with the App Router, styled-components, and t
 
 This app is deployed on [Vercel](https://vercel.com) with no environment variables.
 
-- **Production:** [Luma](https://products-app-virid.vercel.app/)
-- **Repository:** [Luma](https://github.com/koryun2/products-app)
+- **Production:** [products-app-virid.vercel.app](https://products-app-virid.vercel.app/)
+- **Repository:** [github.com/koryun2/Products-App](https://github.com/koryun2/Products-App)
 
 Pushes to `main` trigger automatic redeploys. Vercel uses the default Next.js settings (`npm install`, `npm run build`).
 

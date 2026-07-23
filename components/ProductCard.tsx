@@ -17,10 +17,11 @@ const Card = styled.article<{ $inCart?: boolean }>`
   position: relative;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   border-radius: 0.375rem;
+  background: ${theme.colors.surface};
   border: 1px solid
     ${({ $inCart }) => ($inCart ? theme.colors.text : theme.colors.border)};
-  background: ${theme.colors.surface};
   transition: border-color 0.2s ease;
 
   &:hover {
@@ -30,11 +31,16 @@ const Card = styled.article<{ $inCart?: boolean }>`
 `;
 
 const ProductLink = styled(Link)`
+  display: contents;
+  color: inherit;
+  text-decoration: none;
+`;
+
+const CardContent = styled.div`
   display: flex;
   flex: 1;
   flex-direction: column;
-  text-decoration: none;
-  color: inherit;
+  min-height: 0;
 `;
 
 const CartButtonWrap = styled.div`
@@ -115,27 +121,29 @@ export default function ProductCard({ product }: ProductCardProps) {
       </CartButtonWrap>
 
       <ProductLink href={`/products/${product.id}`}>
-        <SquareImageFrame>
-          <Image
-            src={product.thumbnail}
-            alt={product.title}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          />
-        </SquareImageFrame>
-        <CardBody>
-          {inCart ? (
-            <InCartLabel>
-              In cart{quantity > 1 ? ` · ${quantity}` : ""}
-            </InCartLabel>
-          ) : null}
-          <Title>{product.title}</Title>
-          <Category>{product.category}</Category>
-          <Meta>
-            <Price>${product.price.toFixed(2)}</Price>
-            <Rating>★ {product.rating.toFixed(1)}</Rating>
-          </Meta>
-        </CardBody>
+        <CardContent>
+          <SquareImageFrame>
+            <Image
+              src={product.thumbnail}
+              alt={product.title}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            />
+          </SquareImageFrame>
+          <CardBody>
+            {inCart ? (
+              <InCartLabel>
+                In cart{quantity > 1 ? ` · ${quantity}` : ""}
+              </InCartLabel>
+            ) : null}
+            <Title>{product.title}</Title>
+            <Category>{product.category}</Category>
+            <Meta>
+              <Price>${product.price.toFixed(2)}</Price>
+              <Rating>★ {product.rating.toFixed(1)}</Rating>
+            </Meta>
+          </CardBody>
+        </CardContent>
       </ProductLink>
     </Card>
   );
