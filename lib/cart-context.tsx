@@ -19,6 +19,7 @@ interface CartContextValue {
   totalPrice: number;
   addItem: (product: Product) => void;
   removeItem: (productId: number) => void;
+  updateQuantity: (productId: number, quantity: number) => void;
   clearCart: () => void;
 }
 
@@ -89,6 +90,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((current) => current.filter((item) => item.id !== productId));
   }, []);
 
+  const updateQuantity = useCallback((productId: number, quantity: number) => {
+    if (quantity <= 0) {
+      setItems((current) => current.filter((item) => item.id !== productId));
+      return;
+    }
+
+    setItems((current) =>
+      current.map((item) =>
+        item.id === productId ? { ...item, quantity } : item,
+      ),
+    );
+  }, []);
+
   const clearCart = useCallback(() => {
     setItems([]);
 
@@ -114,9 +128,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       totalPrice,
       addItem,
       removeItem,
+      updateQuantity,
       clearCart,
     }),
-    [items, totalItems, totalPrice, addItem, removeItem, clearCart],
+    [items, totalItems, totalPrice, addItem, removeItem, updateQuantity, clearCart],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
