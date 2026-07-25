@@ -12,6 +12,7 @@ interface PaginationProps {
   currentPage: number;
   totalPages: number;
   query?: string;
+  onPageChange?: (page: number) => void;
 }
 
 const Nav = styled.nav`
@@ -22,7 +23,7 @@ const Nav = styled.nav`
   gap: 0.5rem;
 `;
 
-const PageLink = styled(Link)<{ $active?: boolean }>`
+const pageButtonStyles = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -30,14 +31,18 @@ const PageLink = styled(Link)<{ $active?: boolean }>`
   height: 2.5rem;
   padding: 0 0.75rem;
   border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+`;
+
+const PageLink = styled(Link)<{ $active?: boolean }>`
+  ${pageButtonStyles}
   border: 1px solid
     ${({ $active }) => ($active ? theme.colors.primary : theme.colors.borderDark)};
   background: ${({ $active }) => ($active ? theme.colors.primary : "transparent")};
   color: ${({ $active }) => ($active ? "#fff" : theme.colors.textMuted)};
-  font-size: 0.875rem;
-  font-weight: 500;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
 
   &:hover {
     background: ${({ $active }) =>
@@ -45,20 +50,24 @@ const PageLink = styled(Link)<{ $active?: boolean }>`
   }
 `;
 
-const ControlButton = styled(PageLink)``;
+const PageButton = styled.button<{ $active?: boolean }>`
+  ${pageButtonStyles}
+  border: 1px solid
+    ${({ $active }) => ($active ? theme.colors.primary : theme.colors.borderDark)};
+  background: ${({ $active }) => ($active ? theme.colors.primary : "transparent")};
+  color: ${({ $active }) => ($active ? "#fff" : theme.colors.textMuted)};
+  cursor: pointer;
+
+  &:hover {
+    background: ${({ $active }) =>
+      $active ? theme.colors.primary : theme.colors.background};
+  }
+`;
 
 const ControlText = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.5rem;
-  height: 2.5rem;
-  padding: 0 0.75rem;
-  border-radius: 0.5rem;
+  ${pageButtonStyles}
   border: 1px solid ${theme.colors.border};
   color: ${theme.colors.textLight};
-  font-size: 0.875rem;
-  font-weight: 500;
   cursor: not-allowed;
 `;
 
@@ -84,12 +93,55 @@ export default function Pagination({
   currentPage,
   totalPages,
   query,
+  onPageChange,
 }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
   }
 
   const pages = getPaginationRange(currentPage, totalPages);
+
+  if (onPageChange) {
+    return (
+      <Nav aria-label="Products pagination">
+        <PageSummary>
+          Page {currentPage} of {totalPages}
+        </PageSummary>
+
+        {currentPage > 1 ? (
+          <PageButton type="button" onClick={() => onPageChange(currentPage - 1)}>
+            Previous
+          </PageButton>
+        ) : (
+          <ControlText>Previous</ControlText>
+        )}
+
+        {pages.map((page, index) =>
+          page === "ellipsis" ? (
+            <Ellipsis key={`ellipsis-${index}`}>…</Ellipsis>
+          ) : (
+            <PageButton
+              key={page}
+              type="button"
+              aria-current={page === currentPage ? "page" : undefined}
+              $active={page === currentPage}
+              onClick={() => onPageChange(page)}
+            >
+              {page}
+            </PageButton>
+          ),
+        )}
+
+        {currentPage < totalPages ? (
+          <PageButton type="button" onClick={() => onPageChange(currentPage + 1)}>
+            Next
+          </PageButton>
+        ) : (
+          <ControlText>Next</ControlText>
+        )}
+      </Nav>
+    );
+  }
 
   return (
     <Nav aria-label="Products pagination">
@@ -98,9 +150,9 @@ export default function Pagination({
       </PageSummary>
 
       {currentPage > 1 ? (
-        <ControlButton href={buildProductsPageHref(currentPage - 1, query)}>
+        <PageLink href={buildProductsPageHref(currentPage - 1, { query })}>
           Previous
-        </ControlButton>
+        </PageLink>
       ) : (
         <ControlText>Previous</ControlText>
       )}
@@ -111,7 +163,7 @@ export default function Pagination({
         ) : (
           <PageLink
             key={page}
-            href={buildProductsPageHref(page, query)}
+            href={buildProductsPageHref(page, { query })}
             aria-current={page === currentPage ? "page" : undefined}
             $active={page === currentPage}
           >
@@ -121,9 +173,9 @@ export default function Pagination({
       )}
 
       {currentPage < totalPages ? (
-        <ControlButton href={buildProductsPageHref(currentPage + 1, query)}>
+        <PageLink href={buildProductsPageHref(currentPage + 1, { query })}>
           Next
-        </ControlButton>
+        </PageLink>
       ) : (
         <ControlText>Next</ControlText>
       )}

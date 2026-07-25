@@ -49,6 +49,12 @@ export interface ProductsResponse {
   limit: number;
 }
 
+export interface ProductCategory {
+  slug: string;
+  name: string;
+  url: string;
+}
+
 export interface ProductNotFoundResponse {
   message: string;
 }

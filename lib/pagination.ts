@@ -28,19 +28,13 @@ export function getPaginationRange(
   return pages;
 }
 
-export function buildProductsPageHref(page: number, query?: string) {
-  const params = new URLSearchParams();
+import { buildProductsHref } from "@/lib/filters";
 
-  if (query) {
-    params.set("q", query);
-  }
-
-  if (page > 1) {
-    params.set("page", String(page));
-  }
-
-  const queryString = params.toString();
-  return queryString ? `/products?${queryString}` : "/products";
+export function buildProductsPageHref(
+  page: number,
+  { query }: { query?: string } = {},
+) {
+  return buildProductsHref({ query, page });
 }
 
 export function normalizePage(pageParam: string | undefined, totalPages: number) {

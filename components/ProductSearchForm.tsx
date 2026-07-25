@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { theme } from "@/lib/theme";
+import { buildProductsHref } from "@/lib/filters";
 
 interface ProductSearchFormProps {
   initialQuery?: string;
@@ -69,15 +70,12 @@ export default function ProductSearchForm({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const trimmedQuery = query.trim();
-    const params = new URLSearchParams();
-
-    if (trimmedQuery) {
-      params.set("q", trimmedQuery);
-    }
-
-    params.set("page", "1");
-    router.push(`/products?${params.toString()}`);
+    router.push(
+      buildProductsHref({
+        query: query.trim() || undefined,
+        page: 1,
+      }),
+    );
   }
 
   return (
